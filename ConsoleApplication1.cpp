@@ -48,6 +48,43 @@ public:
     }
 
    
-};
+    // Parameterized Constructor
+    Room(int number, int cap, int fl, bool projector)
+    {
+        roomNumber = number;
+        capacity = cap;
+        floor = fl;
+        hasProjector = projector;
+        isAvailable = true;
+        assignedClass = "None";
+    }
+
+    // Getter Functions
+    int getRoomNumber() const
+    {
+        return roomNumber;
+    }
+
+    int getCapacity() const
+    {
+        return capacity;
+    }
+
+    int getFloor() const
+    {
+        return floor;
+    }
+
+    bool getProjectorStatus() const
+    {
+        return hasProjector;
+    }
+
+    bool getAvailability() const
+    {
+        return isAvailable;
+    }
+
+
  
 
