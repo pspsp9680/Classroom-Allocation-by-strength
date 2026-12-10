@@ -209,5 +209,109 @@ private:
             throw runtime_error(
                 "No suitable classroom available!");
         }
+        selectedRoom->occupyRoom(className);
+
+        cout << "\n========================================\n";
+        cout << "       CLASSROOM ALLOCATED!\n";
+        cout << "========================================\n";
+
+        cout << "Class Name : " << className << endl;
+        cout << "Room Number: "
+            << selectedRoom->getRoomNumber() << endl;
+        cout << "Capacity   : "
+            << selectedRoom->getCapacity() << endl;
+        cout << "Floor      : "
+            << selectedRoom->getFloor() << endl;
+        cout << "Projector  : "
+            << (selectedRoom->getProjectorStatus()
+                ? "Yes" : "No") << endl;
+
+        cout << "========================================\n";
+    }
+
+public:
+
+    // Constructor
+    AllocationDesk()
+    {
+        rooms[0] = Room(101, 40, 1, true);
+        rooms[1] = Room(102, 30, 1, false);
+        rooms[2] = Room(201, 60, 2, true);
+        rooms[3] = Room(202, 50, 2, false);
+        rooms[4] = Room(301, 80, 3, true);
+    }
+
+    // ======================================
+    // FUNCTION OVERLOADING
+    // ======================================
+
+    // 1. Allocation by Student Strength
+    void allocate(int strength, const string& className)
+    {
+        cout << "\nSearching classroom by strength...\n";
+
+        allocateRoom(strength, className);
+    }
+
+    // 2. Allocation by Strength and Projector
+    void allocate(
+        int strength,
+        bool projectorRequired,
+        const string& className)
+    {
+        cout << "\nSearching classroom by strength and projector...\n";
+
+        allocateRoom(
+            strength,
+            className,
+            true,
+            projectorRequired
+        );
+    }
+
+    // 3. Allocation by Strength and Floor
+    void allocate(
+        int strength,
+        int preferredFloor,
+        const string& className)
+    {
+        cout << "\nSearching classroom by strength and floor...\n";
+
+        allocateRoom(
+            strength,
+            className,
+            false,
+            false,
+            true,
+            preferredFloor
+        );
+    }
+
+    // ======================================
+    // DISPLAY ALL ROOMS
+    // ======================================
+
+    void displayRooms() const
+    {
+        cout << "\n========== CLASSROOM DETAILS ==========\n\n";
+
+        cout << left
+            << setw(12) << "Room No."
+            << setw(12) << "Capacity"
+            << setw(10) << "Floor"
+            << setw(13) << "Projector"
+            << setw(15) << "Status"
+            << endl;
+
+        cout << string(62, '-') << endl;
+
+        for (int i = 0; i < 5; i++)
+        {
+            rooms[i].displayRoom();
+        }
+    }
+
+
+
 
         
